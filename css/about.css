@@ -1,21 +1,16 @@
 /* The About page is scoped to its body; the last two rules are shared links. */
 .about-page { --about-night:#211810; --about-cream:#f7efe2; --about-ink:#251a11; --about-muted:#594939; --about-gold:#8b5228; --about-light:#f6ddb3; background:var(--about-cream); color:var(--about-ink); }
 .about-page :focus-visible, .home-about-link:focus-visible, .menu-about-link:focus-visible { outline:3px solid #1777b4; outline-offset:4px; }
-.about-page .about-header :focus-visible, .about-page .about-footer :focus-visible { outline-color:#ffd588; }
+.about-page .menu-hero :focus-visible, .about-page .about-footer :focus-visible { outline-color:#ffd588; }
 .about-shell { width:min(1110px,calc(100% - 40px)); margin-inline:auto; }
-.about-skip { position:fixed; top:8px; left:8px; z-index:5; transform:translateY(-200%); background:white; color:#211810; padding:.75rem 1rem; border-radius:8px; }
+.about-skip { position:fixed; top:8px; left:8px; z-index:100; transform:translateY(-200%); background:white; color:#211810; padding:.75rem 1rem; border-radius:8px; }
 .about-skip:focus { transform:none; }
-.about-header,.about-footer { background:var(--about-night); color:#fff7ec; }
-.about-header-inner,.about-footer-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem 1.5rem; padding-block:.75rem; }
-.about-brand { display:inline-flex; min-height:44px; align-items:center; gap:.65rem; text-decoration:none; font:700 1.3rem Georgia,serif; }
-.about-brand img { width:54px; height:54px; object-fit:contain; }
-.about-site-nav,.about-languages { display:flex; flex-wrap:wrap; gap:.2rem .65rem; }
-.about-site-nav a,.about-languages a { display:inline-flex; min-height:44px; align-items:center; padding:.4rem .55rem; text-decoration:none; text-underline-offset:.28em; }
-.about-site-nav a:is(:hover,[aria-current]),.about-languages a:is(:hover,[aria-current]) { color:var(--about-light); text-decoration:underline; }
+.about-footer { background:var(--about-night); color:#fff7ec; }
+.about-footer-inner { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.6rem 1.5rem; padding-block:.75rem; }
 .about-hero { background:#f1e5d3; padding-block:clamp(2.2rem,6vw,5rem); }
 .about-hero-grid { display:grid; grid-template-columns:1fr 1.05fr; align-items:center; gap:clamp(1.5rem,5vw,4.5rem); }
 .about-kicker { margin:0 0 .65rem; font-weight:800; font-size:.8rem; text-transform:uppercase; letter-spacing:.13em; color:var(--about-gold); }
-.about-intro h1 { margin:0 0 1rem; font:700 clamp(2.55rem,6.6vw,5.1rem)/.99 Georgia,serif; overflow-wrap:anywhere; }
+.about-intro h2 { margin:0 0 1rem; font:700 clamp(2.55rem,6.6vw,5.1rem)/.99 Georgia,serif; overflow-wrap:anywhere; }
 .about-lead,.about-info p:not(.about-kicker),.about-visit address { color:var(--about-muted); line-height:1.6; max-width:62ch; font-size:1.065rem; }
 .about-lead { margin:0 0 1.3rem; }
 .about-button { display:inline-flex; align-items:center; padding:.75rem 1.2rem; min-height:44px; border-radius:999px; background:var(--about-night); color:#fff7ec; font-weight:750; text-decoration:none; }
@@ -34,4 +29,11 @@
 @media(max-width:720px) { .about-hero-grid,.about-info { grid-template-columns:minmax(0,1fr); } .about-shell { width:calc(100% - 32px); } }
 @media(prefers-reduced-motion:reduce) { html:has(.about-page) { scroll-behavior:auto; } }
 .about-mobile-nav {display:none}
-@media(max-width:900px) { .about-mobile-nav {display:flex; justify-content:flex-end; margin-block:.35rem 0} .about-mobile-nav a {min-height:44px; display:inline-flex; align-items:center; font-weight:750; text-underline-offset:.22em} .about-mobile-nav a:focus-visible {outline:3px solid #1777b4; outline-offset:3px} }
+@media(max-width:900px) { .about-mobile-nav {display:flex; justify-content:flex-end; gap:1.15rem; margin-block:.35rem 0; padding-bottom:.2rem} .about-mobile-nav a {min-height:44px; display:inline-flex; align-items:center; font-weight:750; text-decoration:none; text-underline-offset:.22em} .about-mobile-nav a:is(.active,:hover) {text-decoration:underline} .about-mobile-nav a:focus-visible {outline:3px solid #1777b4; outline-offset:3px} }
+@media(max-width:900px) { .about-mobile-nav + main .type-switch-wrap {margin-top:0!important} }
+/* Keep all seven language choices usable on the narrowest screens. */
+@media(max-width:380px) {
+  .menu-hero .menu-nav {grid-template-columns:minmax(0,1fr)!important; gap:8px!important}
+  .menu-hero .menu-language-flags {grid-column:1!important; justify-self:start!important}
+  .menu-hero .menu-language-flags a {width:32px!important; height:34px!important}
+}

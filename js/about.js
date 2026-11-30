@@ -149,15 +149,18 @@
     a.href = "about.html?lang=" + lang;
     a.textContent = t.about;
   });
+  document.querySelectorAll("[data-menu-link]").forEach(a => { a.href = "menu.html?lang=" + lang; });
   if (!document.body.classList.contains("about-page")) return;
+  document.querySelector("[data-about-title]").textContent = t.about;
   document.documentElement.lang = lang;
   document.title = t.about + " · Colher d’Pau";
   document.querySelectorAll("[data-copy]").forEach(el => { el.textContent = t[el.dataset.copy]; });
   document.querySelectorAll("[data-label]").forEach(el => { el.setAttribute("aria-label", t[el.dataset.label]); });
   document.querySelectorAll("[data-alt]").forEach(el => { el.alt = t[el.dataset.alt]; });
-  document.querySelectorAll("[data-menu-link]").forEach(a => { a.href = "menu.html?lang=" + lang; });
   document.querySelectorAll("[data-about-language]").forEach(a => {
-    if (a.dataset.aboutLanguage === lang) a.setAttribute("aria-current", "page");
+    const active = a.dataset.aboutLanguage === lang;
+    a.classList.toggle("active", active);
+    if (active) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
 })();
