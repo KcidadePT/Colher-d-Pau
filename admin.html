@@ -13,6 +13,15 @@
     .admin-auth-card p{color:#666;line-height:1.55}
     .google-login-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;min-width:230px}
     .admin-auth-error{margin-top:16px;color:#a32626;font-size:.92rem}
+    .admin-print{margin:0 0 18px;padding:14px 16px;border:1px solid rgba(93,61,24,.23);border-radius:14px;background:#fffaf0}
+    .admin-print h2{margin:0 0 4px;font-size:1.04rem}
+    .admin-print p{margin:0;color:#514538;font-size:.92rem}
+    .admin-print-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .admin-print-buttons .btn{min-height:44px}
+    .admin-print-buttons .btn:disabled{opacity:.55;cursor:wait}
+    #adminPrintStatus:not(:empty){margin-top:8px}
+    #adminPrintStatus[data-error="true"]{color:#a32626}
+    @media(max-width:520px){.admin-print-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.admin-print-buttons .btn{white-space:normal}}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -39,6 +48,18 @@
       <a class="btn light" href="index.html">Ver site</a>
     </div>
   </div>
+
+  <section class="admin-print" aria-labelledby="adminPrintTitle">
+    <h2 id="adminPrintTitle">Exportar para PDF</h2>
+    <p>Inclui apenas os produtos disponíveis na carta publicada. A pesquisa não afeta a exportação.</p>
+    <div class="admin-print-buttons" id="adminPrintButtons">
+      <button class="btn light" type="button" data-menu-print="beverages">Bebidas</button>
+      <button class="btn light" type="button" data-menu-print="exterior">Menu Exterior</button>
+      <button class="btn light" type="button" data-menu-print="languages">Menu Línguas</button>
+      <button class="btn light" type="button" data-menu-print="chef">Sugestão do Chefe</button>
+    </div>
+    <p id="adminPrintStatus" role="status" aria-live="polite"></p>
+  </section>
 
   <div class="admin-tabs">
     <button class="admin-tab active" data-type="food">Comida</button>
@@ -102,5 +123,7 @@
 <script src="js/admin.js?v=55"></script>
 <script src="js/admin-session.js?v=55"></script>
 <script src="js/admin-backend.js?v=55"></script>
+<script src="js/admin-pdf-assets.js?v=2"></script>
+<script src="js/admin-pdf.js?v=5"></script>
 </body>
 </html>
