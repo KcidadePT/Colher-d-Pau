@@ -24,7 +24,7 @@ html,body{max-width:100%;overflow-x:clip;}
 @media (hover:hover){.drink-family-card:hover{transform:translateY(-2px);border-color:#d1a35a;box-shadow:0 8px 22px rgba(58,42,28,.11);}}
 
 .dish .dish-image{aspect-ratio:1/1;object-fit:cover;}
-.dish .drink-image{aspect-ratio:1/1;object-fit:cover!important;background:#fff!important;padding:0!important;}
+.dish .drink-image{aspect-ratio:1/1;object-fit:contain!important;background:#fff!important;padding:0!important;}
 
 #floatingCategoryBar {
   position:fixed;top:calc(12px + env(safe-area-inset-top, 0px));left:50%;width:max-content;
