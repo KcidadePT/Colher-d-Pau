@@ -124,8 +124,41 @@
   familyNav.addEventListener("click",e=>{const b=e.target.closest("button[data-family]");if(!b)return;drinkFamily=b.dataset.family;cat="all";list.scrollLeft=0;render();requestAnimationFrame(()=>{const first=$("menuContent").querySelector(".section");if(first)window.scrollTo({top:first.getBoundingClientRect().top+window.scrollY-24,behavior:smooth()});});});
   function switchType(next){if(type===next)return;type=next;cat="all";if(next!=="beverages")drinkFamily=null;else drinkFamily=null;list.scrollLeft=0;render();requestAnimationFrame(updateBar);}
   $("foodBtn").onclick=()=>switchType("food");$("drinkBtn").onclick=()=>switchType("beverages");
-  function closeLightbox(){$("imageLightbox").classList.remove("open");$("imageLightbox").setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");scheduleBar();}
-  document.addEventListener("click",e=>{const img=e.target.closest("img.zoomable");if(!img)return;$("lightboxImage").src=img.dataset.full||img.src;$("lightboxImage").alt=img.alt;$("lightboxCaption").textContent=img.dataset.caption||img.alt||"";if(img.getAttribute("src")==="assets/bebidas/licor-beirao.webp"){const credit=document.createElement("a");credit.href="assets/bebidas/licor-beirao-credito.html";credit.target="_blank";credit.rel="noopener";credit.style.color="inherit";credit.textContent=" · Kolforn, CC BY-SA 4.0";$("lightboxCaption").append(credit);}$("imageLightbox").classList.add("open");$("imageLightbox").setAttribute("aria-hidden","false");document.body.classList.add("modal-open");updateBar();});
+  const photoHistoryKey="colherdpauPhoto";
+  let lastPhoto=null, nextPhotoId=0, closingPhoto=false;
+  function hideLightbox(){$("imageLightbox").classList.remove("open");$("imageLightbox").setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");scheduleBar();}
+  function showLightbox(photo){
+    $("lightboxImage").src=photo.src;
+    $("lightboxImage").alt=photo.alt;
+    $("lightboxCaption").textContent=photo.caption;
+    if(photo.credit){const credit=document.createElement("a");credit.href="assets/bebidas/licor-beirao-credito.html";credit.target="_blank";credit.rel="noopener";credit.style.color="inherit";credit.textContent=" · Kolforn, CC BY-SA 4.0";$("lightboxCaption").append(credit);}
+    $("imageLightbox").classList.add("open");$("imageLightbox").setAttribute("aria-hidden","false");document.body.classList.add("modal-open");updateBar();
+  }
+  function closeLightbox(){
+    if(!$("imageLightbox").classList.contains("open")||closingPhoto)return;
+    if(lastPhoto&&history.state?.[photoHistoryKey]===lastPhoto.id){
+      closingPhoto=true;
+      try{history.back();return;}catch{closingPhoto=false;}
+    }
+    hideLightbox();
+  }
+  window.addEventListener("popstate",e=>{
+    closingPhoto=false;
+    if(lastPhoto&&e.state?.[photoHistoryKey]===lastPhoto.id)showLightbox(lastPhoto);
+    else if($("imageLightbox").classList.contains("open"))hideLightbox();
+  });
+  document.addEventListener("click",e=>{
+    const img=e.target.closest("img.zoomable");
+    if(!img||closingPhoto||$("imageLightbox").classList.contains("open"))return;
+    const state=history.state, id=++nextPhotoId;
+    lastPhoto={id,src:img.dataset.full||img.src,alt:img.alt,caption:img.dataset.caption||img.alt||"",credit:img.getAttribute("src")==="assets/bebidas/licor-beirao.webp"};
+    try{
+      const photoState={...state,[photoHistoryKey]:id};
+      if(state?.[photoHistoryKey])history.replaceState(photoState,"");
+      else history.pushState(photoState,"");
+    }catch{}
+    showLightbox(lastPhoto);
+  });
   document.addEventListener("error",e=>{const img=e.target;if(img instanceof HTMLImageElement&&img.dataset.fallback&&img.getAttribute("src")!==img.dataset.fallback){img.src=img.dataset.fallback;img.dataset.full=img.dataset.fallback;}},true);
   $("lightboxClose").onclick=closeLightbox;$("imageLightbox").onclick=e=>{if(e.target===$("imageLightbox"))closeLightbox();};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox();});
   function applyFreshData(next){const signature=JSON.stringify(next);if(signature===lastData)return;const scrollY=window.scrollY,anchor=[...document.querySelectorAll("#menuContent .dish,#chefGrid .chef-card")].find(el=>el.getBoundingClientRect().bottom>100),key=anchor?.dataset.key,screenY=anchor?.getBoundingClientRect().top;data=next;window.MENU_DATA=next;lastData=signature;render();if(!document.body.classList.contains("modal-open")){const updated=[...document.querySelectorAll("[data-key]")].find(el=>el.dataset.key===key),desired=updated&&screenY!==undefined?window.scrollY+updated.getBoundingClientRect().top-screenY:scrollY;if(Math.abs(window.scrollY-desired)>1)window.scrollTo({top:desired,behavior:"instant"});}updateBar();}
