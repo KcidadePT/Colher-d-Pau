@@ -31,11 +31,11 @@
     hot:{pt:"Bebidas Quentes",en:"Hot Drinks",fr:"Boissons Chaudes",es:"Bebidas Calientes",de:"Heißgetränke",it:"Bevande Calde",ru:"Горячие напитки"}
   };
   const families=[
-    {key:"wine",icon:"🍷",cats:["wine_green_white","wine_white","wine_green_red","wine_red","rose","sparkling"]},
-    {key:"soft",icon:"🥤",cats:["soft"]},
-    {key:"beer",icon:"🍺",cats:["beer","sangria"]},
-    {key:"spirits",icon:"🥃",cats:["digestif"]},
-    {key:"hot",icon:"☕",cats:["hot"]}
+    {key:"wine",cats:["wine_green_white","wine_white","wine_green_red","wine_red","rose","sparkling"]},
+    {key:"soft",cats:["soft"]},
+    {key:"beer",cats:["beer","sangria"]},
+    {key:"spirits",cats:["digestif"]},
+    {key:"hot",cats:["hot"]}
   ];
   const validFamily=k=>families.some(f=>f.key===k);
   let drinkFamily=type==="beverages"&&validFamily(params.get("family"))?params.get("family"):null;
@@ -49,6 +49,14 @@
   let lastData=JSON.stringify(data);
 
   function validData(value){return !!value&&Array.isArray(value.food)&&Array.isArray(value.beverages);}
+  const drinkIcons={
+    wine:`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h8v3c0 2.8-1.7 5.2-4 6.1V18m0 0v3m-3 0h6"/></svg>`,
+    soft:`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3h4M12 3v3m-3 2h6l-1 11a2 2 0 0 1-2 2h0a2 2 0 0 1-2-2L9 8Z"/></svg>`,
+    beer:`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 8h8a1 1 0 0 1 1 1v7a4 4 0 0 1-4 4h-1a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1Z"/><path d="M16 10h1.5A2.5 2.5 0 0 1 20 12.5v1A2.5 2.5 0 0 1 17.5 16H16"/><path d="M8.5 6.5c.3-.9 1.1-1.5 2-1.5.8 0 1.5.4 1.9 1 .4-.6 1.1-1 1.9-1 1.3 0 2.2 1 2.2 2.2 0 .3 0 .5-.1.8"/></svg>`,
+    spirits:`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9h10l-1 8a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2L7 9Z"/><path d="M6 9h12M9 5h6"/></svg>`,
+    hot:`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 9h8a1 1 0 0 1 1 1v3.5A4.5 4.5 0 0 1 11.5 18h-1A4.5 4.5 0 0 1 6 13.5V10a1 1 0 0 1 1-1Z"/><path d="M16 10h1a2 2 0 0 1 0 4h-1"/><path d="M9 4c0 1-.8 1.4-.8 2.3S9 7.7 9 8m3-4c0 1-.8 1.4-.8 2.3S12 7.7 12 8"/></svg>`
+  };
+  function drinkIcon(key){return drinkIcons[key]||"";}
   function familyDefinition(){return families.find(f=>f.key===drinkFamily)||null;}
   function currentItems(){
     const arr=type==="food"?data.food:data.beverages;
@@ -89,7 +97,7 @@
   function renderFamilyNav(){
     familyNav.hidden=type!=="beverages";
     if(familyNav.hidden){familyNav.innerHTML="";return;}
-    familyNav.innerHTML=`<div class="drink-family-head"><h2>${text(L.chooseDrinks)}</h2></div><div class="drink-family-grid">${families.map(f=>`<button type="button" class="drink-family-card${drinkFamily===f.key?" active":""}" data-family="${f.key}" aria-pressed="${drinkFamily===f.key}"><span class="drink-family-icon" aria-hidden="true">${f.icon}</span><span>${text(familyLabels[f.key]?.[lang]||familyLabels[f.key]?.pt||f.key)}</span></button>`).join("")}</div>`;
+    familyNav.innerHTML=`<div class="drink-family-head"><h2>${text(L.chooseDrinks)}</h2></div><div class="drink-family-grid">${families.map(f=>`<button type="button" class="drink-family-card${drinkFamily===f.key?" active":""}" data-family="${f.key}" aria-pressed="${drinkFamily===f.key}"><span class="drink-family-icon" aria-hidden="true">${drinkIcon(f.key)}</span><span>${text(familyLabels[f.key]?.[lang]||familyLabels[f.key]?.pt||f.key)}</span></button>`).join("")}</div>`;
   }
   function renderCats(){
     const choices=categories().map(k=>[k,cats[k]||k]);
@@ -98,11 +106,18 @@
     const buttons=(className)=>choices.map(([key,name])=>`<button type="button" class="${className}${cat===key?" active":""}" data-key="${text(key)}" data-c="${text(key)}" aria-pressed="${cat===key}">${text(name)}</button>`).join("");
     const x=list.scrollLeft;patchHTML(list,buttons("floating-cat-btn"));list.scrollLeft=x;patchHTML($("categoryStrip"),buttons("cat-btn"));updateArrows();
   }
+  function drinkPlaceholder(key){return `<span class="drink-item-icon" aria-hidden="true">${drinkIcon(key)}</span>`;}
   function renderMenu(){
     const grouped=new Map();
     currentItems().forEach((x,i)=>{if(x.available===false)return;if(!grouped.has(x.category))grouped.set(x.category,[]);grouped.get(x.category).push({x,i});});
     const markup=[...grouped].map(([key,items],index)=>{
-      const rows=items.map(({x,i})=>{const isFood=type==="food",name=isFood?(x.name?.[lang]||x.name?.pt||""):(x.name||""),desc=isFood?dishDescription(x):(x.region||""),fallback=isFood?"assets/dish-placeholder.svg":"assets/drink-placeholder.svg",image=isFood?imageSource(x.image,fallback):beverageImage(x,fallback);return `<article class="dish" data-key="${text(itemKey(x,i,type))}"><img class="dish-image${isFood?"":" drink-image"} zoomable" src="${text(image)}" data-full="${text(image)}" data-caption="${text(name)}" alt="${text(name)}" data-fallback="${fallback}"><div><h3>${text(name)}</h3>${desc?`<p>${text(desc)}</p>`:""}</div><div class="price"><span class="price-value">${euro(isFood?x.price:x.bottle)}</span>${!isFood&&x.glass?`<div class="tiny">Copo ${euro(x.glass)}</div>`:""}</div></article>`;}).join("");
+      const rows=items.map(({x,i})=>{
+        const isFood=type==="food",name=isFood?(x.name?.[lang]||x.name?.pt||""):(x.name||""),desc=isFood?dishDescription(x):(x.region||"");
+        const fallback=isFood?"assets/dish-placeholder.svg":"assets/drink-placeholder.svg";
+        const image=isFood?imageSource(x.image,fallback):beverageImage(x,fallback);
+        const drinkKey=isFood?"":(families.find(f=>f.cats.includes(x.category))?.key||"");
+        const visual=!isFood&&drinkKey&&image===fallback?drinkPlaceholder(drinkKey):`<img class="dish-image${isFood?"":" drink-image"} zoomable" src="${text(image)}" data-full="${text(image)}" data-caption="${text(name)}" alt="${text(name)}" data-fallback="${fallback}"${drinkKey?` data-drink-icon="${drinkKey}"`:""}>`;
+        return `<article class="dish" data-key="${text(itemKey(x,i,type))}">${visual}<div><h3>${text(name)}</h3>${desc?`<p>${text(desc)}</p>`:""}</div><div class="price"><span class="price-value">${euro(isFood?x.price:x.bottle)}</span>${!isFood&&x.glass?`<div class="tiny">Copo ${euro(x.glass)}</div>`:""}</div></article>`;}).join("");
       return `<section class="section${index===0?" first-menu-section":""}" data-key="section:${text(type+":"+key)}" data-category="${text(key)}"><div class="section-heading"><h2>${text(cats[key]||key)}</h2>${index===0&&type==="food"?`<span>${text(L.introText)}</span><i></i>`:""}</div>${rows}</section>`;
     }).join("");
     patchHTML($("menuContent"),markup);
@@ -159,7 +174,7 @@
     }catch{}
     showLightbox(lastPhoto);
   });
-  document.addEventListener("error",e=>{const img=e.target;if(img instanceof HTMLImageElement&&img.dataset.fallback&&img.getAttribute("src")!==img.dataset.fallback){img.src=img.dataset.fallback;img.dataset.full=img.dataset.fallback;}},true);
+  document.addEventListener("error",e=>{const img=e.target;if(!(img instanceof HTMLImageElement))return;const key=img.dataset.drinkIcon;if(key&&drinkIcon(key)){const t=document.createElement("template");t.innerHTML=drinkPlaceholder(key);img.replaceWith(t.content.firstElementChild);return;}if(img.dataset.fallback&&img.getAttribute("src")!==img.dataset.fallback){img.src=img.dataset.fallback;img.dataset.full=img.dataset.fallback;}},true);
   $("lightboxClose").onclick=closeLightbox;$("imageLightbox").onclick=e=>{if(e.target===$("imageLightbox"))closeLightbox();};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox();});
   function applyFreshData(next){const signature=JSON.stringify(next);if(signature===lastData)return;const scrollY=window.scrollY,anchor=[...document.querySelectorAll("#menuContent .dish,#chefGrid .chef-card")].find(el=>el.getBoundingClientRect().bottom>100),key=anchor?.dataset.key,screenY=anchor?.getBoundingClientRect().top;data=next;window.MENU_DATA=next;lastData=signature;render();if(!document.body.classList.contains("modal-open")){const updated=[...document.querySelectorAll("[data-key]")].find(el=>el.dataset.key===key),desired=updated&&screenY!==undefined?window.scrollY+updated.getBoundingClientRect().top-screenY:scrollY;if(Math.abs(window.scrollY-desired)>1)window.scrollTo({top:desired,behavior:"instant"});}updateBar();}
   async function refreshFromServer(force=false){if(refreshPromise)return refreshPromise;if(!force&&Date.now()-lastRefresh<1000)return;lastRefresh=Date.now();refreshPromise=(async()=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);try{const res=await fetch(WORKER_DATA_URL+"?_="+Date.now(),{cache:"no-store",signal:controller.signal});if(!res.ok)throw new Error("HTTP "+res.status);const body=await res.json();if(!body?.ok||!validData(body.data))throw new Error("Invalid menu data");applyFreshData(body.data);}catch(e){console.warn("Menu: latest data unavailable; keeping displayed content.",e.message);}finally{clearTimeout(timeout);refreshPromise=null;}})();return refreshPromise;}
