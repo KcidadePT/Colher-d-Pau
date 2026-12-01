@@ -131,7 +131,8 @@
       const rows=items.map(({x,i})=>{
         const isFood=type==="food",name=isFood?(x.name?.[lang]||x.name?.pt||""):(x.name||""),desc=isFood?dishDescription(x):(x.region||"");
         const fallback=isFood?"assets/dish-placeholder.svg":"assets/drink-placeholder.svg";
-        const image=isFood?imageSource(x.image,fallback):beverageImage(x,fallback);
+        const source=isFood?imageSource(x.image,fallback):beverageImage(x,fallback);
+        const image=isFood&&x.code==="015"&&source==="assets/dishes/015.jpg"?source+"?v=3":source;
         const drinkKey=isFood?"":(families.find(f=>f.cats.includes(x.category))?.key||"");
         const visual=!isFood&&drinkKey&&image===fallback?drinkPlaceholder(drinkKey):`<img class="dish-image${isFood?"":" drink-image"} zoomable" src="${text(image)}" data-full="${text(image)}" data-caption="${text(name)}" alt="${text(name)}" data-fallback="${fallback}"${isFood?dishPhotoAttrs(x):drinkKey?` data-drink-icon="${drinkKey}"`:""}>`;
         return `<article class="dish" data-key="${text(itemKey(x,i,type))}">${visual}<div><h3>${text(name)}</h3>${desc?`<p>${text(desc)}</p>`:""}</div><div class="price"><span class="price-value">${euro(isFood?x.price:x.bottle)}</span>${!isFood&&x.glass?`<div class="tiny">Copo ${euro(x.glass)}</div>`:""}</div></article>`;}).join("");
