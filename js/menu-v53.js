@@ -86,7 +86,22 @@
   function patchChildren(parent,next){let at=parent.firstChild;for(const fresh of [...next.childNodes]){let node=at;const key=fresh.nodeType===1?fresh.getAttribute("data-key"):null;if(key&&!compatible(node,fresh))node=[...parent.children].find(el=>el.getAttribute("data-key")===key&&el.tagName===fresh.tagName)||null;if(!compatible(node,fresh)){node=fresh.cloneNode(true);parent.insertBefore(node,at);}else{if(node!==at)parent.insertBefore(node,at);patchNode(node,fresh);}at=node.nextSibling;}while(at){const next=at.nextSibling;parent.removeChild(at);at=next;}}
   function patchHTML(target,html){const t=document.createElement("template");t.innerHTML=html;patchChildren(target,t.content);}
 
-  function applyHeader(){document.documentElement.lang=lang;$("pageTitle").textContent=L.title;$("pageSubtitle").textContent=L.sub;$("foodBtn").textContent=L.food;$("drinkBtn").textContent=L.drinks;document.querySelectorAll(".menu-language-flags a").forEach(a=>a.classList.toggle("active",a.dataset.lang===lang));}
+  const contactCopy={
+    pt:["Contactos","Telefone","Ver no mapa","Sobre nós","Encontre-nos online","Como foi a sua visita?","Partilhe a sua experiência com quem está a planear uma visita à nossa taberna.","Deixar uma avaliação no Tripadvisor"],
+    en:["Contact","Phone","View on map","About us","Find us online","How was your visit?","Share your experience with people planning a visit to our tavern.","Leave a review on Tripadvisor"],
+    fr:["Contact","Téléphone","Voir sur la carte","À propos","Retrouvez-nous en ligne","Comment s’est passée votre visite ?","Partagez votre expérience avec les personnes qui prévoient de venir dans notre taverne.","Laisser un avis sur Tripadvisor"],
+    es:["Contacto","Teléfono","Ver en el mapa","Sobre nosotros","Encuéntrenos en internet","¿Qué tal su visita?","Comparta su experiencia con quienes estén planeando visitar nuestra taberna.","Dejar una opinión en Tripadvisor"],
+    de:["Kontakt","Telefon","Auf der Karte ansehen","Über uns","Online finden","Wie war Ihr Besuch?","Teilen Sie Ihre Erfahrung mit Menschen, die einen Besuch in unserer Taverne planen.","Eine Bewertung auf Tripadvisor schreiben"],
+    it:["Contatti","Telefono","Vedi sulla mappa","Chi siamo","Ci trovi anche online","Com’è stata la sua visita?","Condivida la sua esperienza con chi sta pensando di visitare la nostra taverna.","Lasciare una recensione su Tripadvisor"],
+    ru:["Контакты","Телефон","Смотреть на карте","О нас","Мы в интернете","Как прошёл ваш визит?","Поделитесь впечатлениями с теми, кто собирается посетить нашу таверну.","Оставить отзыв на Tripadvisor"]
+  };
+  function localizeContacts(){
+    const keys=["title","phone","map","about","social","reviewTitle","reviewText","reviewAction"];
+    const copy=contactCopy[lang];
+    keys.forEach((key,i)=>{const node=document.querySelector('[data-contact-copy="'+key+'"]');if(node)node.textContent=copy[i];});
+    document.querySelectorAll('nav a[href="#contactos"]').forEach(nav=>nav.textContent=copy[0]);
+  }
+  function applyHeader(){localizeContacts();document.documentElement.lang=lang;$("pageTitle").textContent=L.title;$("pageSubtitle").textContent=L.sub;$("foodBtn").textContent=L.food;$("drinkBtn").textContent=L.drinks;document.querySelectorAll(".menu-language-flags a").forEach(a=>a.classList.toggle("active",a.dataset.lang===lang));}
   function renderChefSuggestion(){
     const block=data.chefSuggestion,section=$("chefSuggestion"),items=(block?.items||[]).filter(x=>x.available!==false);
     section.hidden=type!=="food"||!block||block.enabled===false||!items.length;if(section.hidden)return;

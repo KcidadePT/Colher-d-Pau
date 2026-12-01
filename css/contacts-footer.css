@@ -1,0 +1,17 @@
+.contacts-footer{background:#251b14;color:#f8eddb;padding:clamp(28px,5vw,58px) 0;border-top:1px solid #73583c;scroll-margin-top:68px}
+.contacts-footer .contacts-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,6vw,84px)}
+.contacts-footer h2,.contacts-footer h3{margin:0 0 12px;color:#fff4e2;line-height:1.15}
+.contacts-footer h2{font-size:clamp(28px,4vw,36px)}.contacts-footer h3{font-size:18px}
+.contacts-brand{color:#ebc789;margin:0 0 16px;font-weight:650}
+.contacts-details address{display:grid;gap:8px;font-style:normal;margin:0 0 13px}
+.contacts-footer a{color:#f0cb87;text-underline-offset:3px}
+.contacts-footer a:focus-visible{outline:2px solid #ffdc9c;outline-offset:3px}
+.contact-phone,.contact-map{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;width:fit-content;min-height:44px}
+.contact-map span{color:#f6ead7}.contacts-side{display:grid;gap:20px;align-content:start}
+.contacts-networks{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.contacts-networks a,.contacts-review a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:7px 12px;border:1px solid #8b6b46;border-radius:10px;text-decoration:none}
+.contacts-networks img{width:20px;height:20px;filter:sepia(1) saturate(.8) brightness(1.45)}
+.contacts-review{background:#36281e;padding:16px;border:1px solid #654f3a;border-radius:14px}
+.contacts-review p{margin:0 0 12px;color:#f1dfca}.contacts-review a{background:#f0cb87;color:#271a0f;font-weight:750}
+.contacts-footer a:hover{text-decoration:underline}
+@media(max-width:700px){.contacts-footer .contacts-grid{grid-template-columns:minmax(0,1fr)}}

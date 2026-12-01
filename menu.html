@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/v36.css?v=71">
   <link rel="stylesheet" href="css/menu-floating.css?v=72">
   <link rel="stylesheet" href="css/drink-family-icons.css?v=72">
+  <link rel="stylesheet" href="css/contacts-footer.css?v=1">
   <link rel="stylesheet" href="css/dish-placeholder-icons.css?v=71">
   <style>
     .dish-id{display:inline-block;margin:0 0 4px;font-size:11px;line-height:1;font-weight:700;letter-spacing:.06em;color:#9a7952;text-transform:uppercase;}
@@ -16,7 +17,7 @@
 <link rel="stylesheet" href="css/guia.css?v=1"><script src="js/guia.js?v=1" defer></script></head>
 <body class="guide-enabled" data-menu-release="72">
 <header class="menu-hero"><div class="menu-nav shell"><a class="nav-logo" href="index.html"><img src="assets/logo.png" alt="Colher d’Pau"></a><nav class="main-nav" aria-label="Navegação principal"><a href="index.html">Início</a><a href="menu.html?lang=pt" class="active" data-menu-link aria-current="page">A nossa carta</a><a href="about.html?lang=pt" data-about-link>Sobre nós</a><a href="#contactos">Contactos</a><a href="guia.html?lang=pt" data-guide-link>Por aqui</a></nav><nav class="menu-language-flags" aria-label="Escolher idioma"><a href="menu.html?lang=pt" data-lang="pt" title="Português"><img src="assets/flags/pt.svg" alt="Português"></a><a href="menu.html?lang=en" data-lang="en" title="English"><img src="assets/flags/gb.svg" alt="English"></a><a href="menu.html?lang=fr" data-lang="fr" title="Français"><img src="assets/flags/fr.svg" alt="Français"></a><a href="menu.html?lang=es" data-lang="es" title="Español"><img src="assets/flags/es.svg" alt="Español"></a><a href="menu.html?lang=de" data-lang="de" title="Deutsch"><img src="assets/flags/de.svg" alt="Deutsch"></a><a href="menu.html?lang=it" data-lang="it" title="Italiano"><img src="assets/flags/it.svg" alt="Italiano"></a><a href="menu.html?lang=ru" data-lang="ru" title="Русский"><img src="assets/flags/ru.svg" alt="Русский"></a></nav></div><div class="hero-copy shell"><div class="eyebrow"></div><h1 id="pageTitle">A nossa carta</h1><p id="pageSubtitle">Sabores portugueses, à sua mesa.</p></div></header>
-<nav class="about-mobile-nav shell" aria-label="Navegação principal"><a href="menu.html?lang=pt" data-menu-link class="active" aria-current="page">A nossa carta</a><a href="about.html?lang=pt" data-about-link>Sobre nós</a><a href="guia.html?lang=pt" data-guide-link>Por aqui</a></nav>
+<nav class="about-mobile-nav shell" aria-label="Navegação principal"><a href="menu.html?lang=pt" data-menu-link class="active" aria-current="page">A nossa carta</a><a href="about.html?lang=pt" data-about-link>Sobre nós</a><a href="guia.html?lang=pt" data-guide-link>Por aqui</a><a href="#contactos">Contactos</a></nav>
 <main><div class="type-switch-wrap shell"><div class="type-switch"><button id="foodBtn" class="active" type="button">Comida</button><button id="drinkBtn" type="button">Bebidas</button></div></div><section class="chef-suggestion shell" id="chefSuggestion" hidden><div class="chef-panel"><div class="chef-panel-head"><div class="chef-title-row" aria-label="Sugestão do Chefe"><span class="chef-title-main" id="chefTitleMain">SUGESTÃO</span><span class="chef-title-script" id="chefTitleScript">do Chefe</span></div><div class="chef-title-rule" aria-hidden="true"><span></span><b>◆</b><span></span></div><div class="chef-validity" id="chefValidity" hidden></div></div><div class="chef-grid" id="chefGrid"></div></div></section><section id="drinkFamilyNav" class="drink-family-nav shell" hidden></section><section class="regular-menu shell" id="menuArea"><div class="category-strip" id="categoryStrip"></div><div id="menuContent" class="menu-content"></div></section></main>
 <nav id="floatingCategoryBar" class="floating-category-bar" aria-label="Categorias da carta" aria-hidden="true" inert>
   <button id="floatingCategoryPrev" class="floating-nav-arrow" type="button" aria-label="Categorias anteriores"><span aria-hidden="true">&#8249;</span></button>
@@ -24,12 +25,39 @@
   <button id="floatingCategoryNext" class="floating-nav-arrow" type="button" aria-label="Mais categorias"><span aria-hidden="true">&#8250;</span></button>
 </nav>
 <div class="image-lightbox" id="imageLightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Fechar imagem">×</button><img id="lightboxImage" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
-<footer id="contactos"><div class="footer-row shell"><span>Colher d’Pau · Taberna · Braga</span><a class="menu-about-link" href="about.html?lang=pt" data-about-link>Sobre nós</a><div class="footer-social-area"><div class="social-icon-bar" aria-label="Redes sociais"><a class="social-icon-btn" href="https://www.facebook.com/ColherdePauTabernaBraga/" target="_blank" rel="noopener" aria-label="Facebook"><img src="assets/social/facebook.svg" alt=""></a><a class="social-icon-btn" href="https://www.instagram.com/colherdepau_taberna/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/social/instagram.svg" alt=""></a><a class="social-icon-btn" href="https://www.tripadvisor.pt/UserReviewEdit-g189171-d2324542-Colher_d_pau_Taberna-Braga_Braga_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="Tripadvisor"><img src="assets/social/tripadvisor.svg" alt=""></a></div><a class="footer-tripadvisor-review" href="https://www.tripadvisor.pt/UserReviewEdit-g189171-d2324542-Colher_d_pau_Taberna-Braga_Braga_District_Northern_Portugal.html" target="_blank" rel="noopener">Deixar uma avaliação no Tripadvisor</a></div></div></footer>
+<footer id="contactos" class="contacts-footer" tabindex="-1" aria-labelledby="contact-title">
+ <div class="shell contacts-grid">
+  <section class="contacts-details">
+   <h2 id="contact-title" data-contact-copy="title">Contactos</h2>
+   <p class="contacts-brand">Colher d’Pau · Taberna</p>
+   <address>
+    <a class="contact-phone" href="tel:+351917089023"><span data-contact-copy="phone">Telefone</span> <strong>+351 917 089 023</strong></a>
+    <a class="contact-map" href="https://www.google.com/maps/search/?api=1&amp;query=Colher+d%27Pau+Taberna%2C+Largo+da+Pra%C3%A7a+Velha+17%2C+Braga" target="_blank" rel="noopener noreferrer"><span>Largo da Praça Velha, 17<br>4700-439 Braga</span><strong data-contact-copy="map">Ver no mapa</strong></a>
+   </address>
+   <a class="menu-about-link" href="about.html?lang=pt" data-about-link data-contact-copy="about">Sobre nós</a>
+  </section>
+  <div class="contacts-side">
+   <section aria-labelledby="contact-social-title">
+    <h3 id="contact-social-title" data-contact-copy="social">Encontre-nos online</h3>
+    <ul class="contacts-networks">
+     <li><a href="https://www.instagram.com/colherdepau_taberna/" target="_blank" rel="noopener noreferrer"><img src="assets/social/instagram.svg" alt="">Instagram</a></li>
+     <li><a href="https://www.facebook.com/ColherdePauTabernaBraga/" target="_blank" rel="noopener noreferrer"><img src="assets/social/facebook.svg" alt="">Facebook</a></li>
+     <li><a href="https://www.tripadvisor.pt/Restaurant_Review-g189171-d2324542-Reviews-Colher_d_pau_Taberna-Braga_Braga_District_Northern_Portugal.html" target="_blank" rel="noopener noreferrer"><img src="assets/social/tripadvisor.svg" alt="">Tripadvisor</a></li>
+    </ul>
+   </section>
+   <section class="contacts-review" aria-labelledby="contact-review-title">
+    <h3 id="contact-review-title" data-contact-copy="reviewTitle">Como foi a sua visita?</h3>
+    <p data-contact-copy="reviewText">Partilhe a sua experiência com quem está a planear uma visita à nossa taberna.</p>
+    <a href="https://www.tripadvisor.pt/UserReviewEdit-g189171-d2324542-Colher_d_pau_Taberna-Braga_Braga_District_Northern_Portugal.html" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">★</span> <span data-contact-copy="reviewAction">Deixar uma avaliação no Tripadvisor</span></a>
+   </section>
+  </div>
+ </div>
+</footer>
 <button id="scrollTopBtn" class="scroll-top-btn" type="button" aria-label="Voltar ao topo" title="Voltar ao topo"><span aria-hidden="true">↑</span></button>
 <script src="js/about.js?v=2" defer></script>
 <script src="js/data.js?v=71" defer></script>
 <script src="js/chef-translations.js?v=71" defer></script>
-<script src="js/menu-v53.js?v=79" defer></script>
+<script src="js/menu-v53.js?v=80" defer></script>
 <script src="js/dish-placeholder-icons.js?v=75" defer></script>
 <script src="js/dish-ids.js?v=71" defer></script>
 <script>
