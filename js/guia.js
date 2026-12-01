@@ -64,7 +64,7 @@
  records.forEach(([id,name,meters,min,mode,destination,file,author,cc,desc],index)=>{
    const card=tag('li','guide-card');card.dataset.mode=mode;card.dataset.distance=meters;
    const art=tag('article');art.className='guide-copy';
-   const photo=tag('div','guide-image');const img=tag('img');img.src=preview?window.guidePreviewImages[id]:'assets/guia/'+id+'.webp';img.alt='';img.dataset.image=id;img.decoding='async';if(index>2)img.loading='lazy';photo.append(img);
+   const photo=tag('div','guide-image');const img=tag('img');img.src=preview?window.guidePreviewImages[id]:'assets/guia/'+(id==='arco'?'arco-vlach-pavel':id)+'.webp';img.alt='';img.dataset.image=id;img.decoding='async';if(index>2)img.loading='lazy';photo.append(img);
    const distance=meters<1000?pmeters.format(meters)+' m':pkms.format(meters/1000)+' km';
    const time=lang==='ru'?min+' мин':min+' min';
    const badge=tag('span','guide-badge',(mode==='walking'?walking:driving)+' · ~'+time+' · '+distance);badge.dataset.mode=mode;

@@ -1,6 +1,6 @@
 window.bragaGuide = [
  ['arco','Arco da Porta Nova',62,1,'walking','Arco da Porta Nova',
- 'Arco_da_Porta_Nova_in_Braga.jpg','Joseolgon','by/4.0',
+ 'Brána_Arco_da_Porta_Nova.jpg','Vlach Pavel','zero/1.0',
  ['A antiga entrada na cidade é hoje o ponto de partida da Rua do Souto. Repara nos detalhes em pedra de ambos os lados do arco.',
  'This former city gate marks the start of Rua do Souto. Look for the stone details on both sides of the arch.',
  'Cette ancienne porte de la ville marque le début de la Rua do Souto. Observez les détails sculptés des deux côtés de l’arc.',
