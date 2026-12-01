@@ -102,12 +102,14 @@
     document.querySelectorAll('nav a[href="#contactos"]').forEach(nav=>nav.textContent=copy[0]);
   }
   function applyHeader(){localizeContacts();document.documentElement.lang=lang;$("pageTitle").textContent=L.title;$("pageSubtitle").textContent=L.sub;$("foodBtn").textContent=L.food;$("drinkBtn").textContent=L.drinks;document.querySelectorAll(".menu-language-flags a").forEach(a=>a.classList.toggle("active",a.dataset.lang===lang));}
+  function allergenValues(x){return Array.isArray(x.allergens)?x.allergens.filter(a=>typeof a==="string").map(a=>a.trim()).filter(Boolean):[];}
+  function dishPhotoAttrs(x){return ` data-dish-photo="true" data-allergens="${text(JSON.stringify(allergenValues(x)))}" tabindex="0" role="button"`;}
   function renderChefSuggestion(){
     const block=data.chefSuggestion,section=$("chefSuggestion"),items=(block?.items||[]).filter(x=>x.available!==false);
     section.hidden=type!=="food"||!block||block.enabled===false||!items.length;if(section.hidden)return;
     const parts=chefTitleParts[lang]||chefTitleParts.pt;$("chefTitleMain").textContent=parts.main;$("chefTitleScript").textContent=parts.script;
     const names={Entrada:{pt:"ENTRADA",en:"STARTER",fr:"ENTRÉE",es:"ENTRADA",de:"VORSPEISE",it:"ANTIPASTO",ru:"ЗАКУСКА"},Peixe:{pt:"PEIXE",en:"FISH",fr:"POISSON",es:"PESCADO",de:"FISCH",it:"PESCE",ru:"РЫБА"},Carne:{pt:"CARNE",en:"MEAT",fr:"VIANDE",es:"CARNE",de:"FLEISCH",it:"CARNE",ru:"МЯСО"}};
-    patchHTML($("chefGrid"),items.map((x,i)=>{const name=x.name?.[lang]||x.name?.pt||"",desc=x.description?.[lang]||x.description?.pt||"",image=imageSource(x.image,"assets/dish-placeholder.svg");return `<article class="chef-card" data-key="${text(itemKey(x,i,"chef"))}"><div class="chef-card-header"><span class="chef-type">${text(names[x.type]?.[lang]||x.type)}</span><h3>${text(name)}</h3></div><div class="chef-image-wrap"><img class="chef-image zoomable" src="${text(image)}" data-full="${text(image)}" data-caption="${text(name)}" alt="${text(name)}" data-fallback="assets/dish-placeholder.svg"><div class="chef-price">${euro(x.price)}</div></div><div class="chef-card-body"><p>${text(desc)}</p></div></article>`;}).join(""));
+    patchHTML($("chefGrid"),items.map((x,i)=>{const name=x.name?.[lang]||x.name?.pt||"",desc=x.description?.[lang]||x.description?.pt||"",image=imageSource(x.image,"assets/dish-placeholder.svg");return `<article class="chef-card" data-key="${text(itemKey(x,i,"chef"))}"><div class="chef-card-header"><span class="chef-type">${text(names[x.type]?.[lang]||x.type)}</span><h3>${text(name)}</h3></div><div class="chef-image-wrap"><img class="chef-image zoomable" src="${text(image)}" data-full="${text(image)}" data-caption="${text(name)}" alt="${text(name)}" data-fallback="assets/dish-placeholder.svg"${dishPhotoAttrs(x)}><div class="chef-price">${euro(x.price)}</div></div><div class="chef-card-body"><p>${text(desc)}</p></div></article>`;}).join(""));
   }
   function renderFamilyNav(){
     familyNav.hidden=type!=="beverages";
@@ -131,7 +133,7 @@
         const fallback=isFood?"assets/dish-placeholder.svg":"assets/drink-placeholder.svg";
         const image=isFood?imageSource(x.image,fallback):beverageImage(x,fallback);
         const drinkKey=isFood?"":(families.find(f=>f.cats.includes(x.category))?.key||"");
-        const visual=!isFood&&drinkKey&&image===fallback?drinkPlaceholder(drinkKey):`<img class="dish-image${isFood?"":" drink-image"} zoomable" src="${text(image)}" data-full="${text(image)}" data-caption="${text(name)}" alt="${text(name)}" data-fallback="${fallback}"${drinkKey?` data-drink-icon="${drinkKey}"`:""}>`;
+        const visual=!isFood&&drinkKey&&image===fallback?drinkPlaceholder(drinkKey):`<img class="dish-image${isFood?"":" drink-image"} zoomable" src="${text(image)}" data-full="${text(image)}" data-caption="${text(name)}" alt="${text(name)}" data-fallback="${fallback}"${isFood?dishPhotoAttrs(x):drinkKey?` data-drink-icon="${drinkKey}"`:""}>`;
         return `<article class="dish" data-key="${text(itemKey(x,i,type))}">${visual}<div><h3>${text(name)}</h3>${desc?`<p>${text(desc)}</p>`:""}</div><div class="price"><span class="price-value">${euro(isFood?x.price:x.bottle)}</span>${!isFood&&x.glass?`<div class="tiny">Copo ${euro(x.glass)}</div>`:""}</div></article>`;}).join("");
       return `<section class="section${index===0?" first-menu-section":""}" data-key="section:${text(type+":"+key)}" data-category="${text(key)}"><div class="section-heading"><h2>${text(cats[key]||key)}</h2>${index===0&&type==="food"?`<span>${text(L.introText)}</span><i></i>`:""}</div>${rows}</section>`;
     }).join("");
@@ -154,15 +156,36 @@
   familyNav.addEventListener("click",e=>{const b=e.target.closest("button[data-family]");if(!b)return;drinkFamily=b.dataset.family;cat="all";list.scrollLeft=0;render();requestAnimationFrame(()=>{const first=$("menuContent").querySelector(".section");if(first)window.scrollTo({top:first.getBoundingClientRect().top+window.scrollY-24,behavior:smooth()});});});
   function switchType(next){if(type===next)return;type=next;cat="all";if(next!=="beverages")drinkFamily=null;else drinkFamily=null;list.scrollLeft=0;render();requestAnimationFrame(updateBar);}
   $("foodBtn").onclick=()=>switchType("food");$("drinkBtn").onclick=()=>switchType("beverages");
+  const photoLabels={
+    pt:["Alergénios","Para informação sobre os alergénios deste prato, consulte a nossa equipa antes de pedir.","Fechar imagem"],
+    en:["Allergens","For allergen information about this dish, please ask our team before ordering.","Close image"],
+    fr:["Allergènes","Pour connaître les allergènes de ce plat, veuillez consulter notre équipe avant de commander.","Fermer l’image"],
+    es:["Alérgenos","Para conocer los alérgenos de este plato, consulte a nuestro equipo antes de pedir.","Cerrar imagen"],
+    de:["Allergene","Bitte fragen Sie vor der Bestellung unser Team nach den Allergenen dieses Gerichts.","Bild schließen"],
+    it:["Allergeni","Per informazioni sugli allergeni di questo piatto, chieda al nostro personale prima di ordinare.","Chiudi immagine"],
+    ru:["Аллергены","Перед заказом уточните у наших сотрудников информацию об аллергенах в этом блюде.","Закрыть изображение"]
+  }[lang];
+  $("lightboxClose").setAttribute("aria-label",photoLabels[2]);
   const photoHistoryKey="colherdpauPhoto";
   let lastPhoto=null, nextPhotoId=0, closingPhoto=false;
-  function hideLightbox(){$("imageLightbox").classList.remove("open");$("imageLightbox").setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");scheduleBar();}
+  function hideLightbox(){$("imageLightbox").classList.remove("open");$("imageLightbox").setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");if(lastPhoto?.trigger?.isConnected&&lastPhoto.trigger.tabIndex>=0)lastPhoto.trigger.focus({preventScroll:true});scheduleBar();}
   function showLightbox(photo){
     $("lightboxImage").src=photo.src;
     $("lightboxImage").alt=photo.alt;
     $("lightboxCaption").textContent=photo.caption;
+    const details=photo.details;
+    $("imageLightbox").classList.toggle("has-details",Boolean(details));
+    $("lightboxDetails").hidden=!details;
+    if(details){
+      for(const [id,value] of [["lightboxPrice",details.price],["lightboxDescription",details.description]]){
+        const row=$(id);row.hidden=!value;row.textContent=value;
+      }
+      $("lightboxAllergenTitle").textContent=photoLabels[0];
+      $("lightboxAllergenText").textContent=details.allergens.length?details.allergens.join(", "):photoLabels[1];
+    }
+    $("lightboxPanel").scrollTop=0;
     if(photo.credit){const credit=document.createElement("a");credit.href="assets/bebidas/licor-beirao-credito.html";credit.target="_blank";credit.rel="noopener";credit.style.color="inherit";credit.textContent=" · Kolforn, CC BY-SA 4.0";$("lightboxCaption").append(credit);}
-    $("imageLightbox").classList.add("open");$("imageLightbox").setAttribute("aria-hidden","false");document.body.classList.add("modal-open");updateBar();
+    $("imageLightbox").classList.add("open");$("imageLightbox").setAttribute("aria-hidden","false");document.body.classList.add("modal-open");$("lightboxClose").focus({preventScroll:true});updateBar();
   }
   function closeLightbox(){
     if(!$("imageLightbox").classList.contains("open")||closingPhoto)return;
@@ -181,7 +204,10 @@
     const img=e.target.closest("img.zoomable");
     if(!img||closingPhoto||$("imageLightbox").classList.contains("open"))return;
     const state=history.state, id=++nextPhotoId;
-    lastPhoto={id,src:img.dataset.full||img.src,alt:img.alt,caption:img.dataset.caption||img.alt||"",credit:img.getAttribute("src")==="assets/bebidas/licor-beirao.webp"};
+    const card=img.dataset.dishPhoto?img.closest("article"):null;
+    const content=selector=>card?.querySelector(selector)?.textContent?.trim()||"";
+    const details=card?{description:content(".chef-card-body p, .dish > div > p"),price:content(".chef-price, .price-value"),allergens:JSON.parse(img.dataset.allergens||"[]")}:null;
+    lastPhoto={id,src:img.dataset.full||img.src,alt:img.alt,caption:content("h3")||img.dataset.caption||img.alt||"",credit:img.getAttribute("src")==="assets/bebidas/licor-beirao.webp",details,trigger:img};
     try{
       const photoState={...state,[photoHistoryKey]:id};
       if(state?.[photoHistoryKey])history.replaceState(photoState,"");
@@ -190,7 +216,19 @@
     showLightbox(lastPhoto);
   });
   document.addEventListener("error",e=>{const img=e.target;if(!(img instanceof HTMLImageElement))return;const key=img.dataset.drinkIcon;if(key&&drinkIcon(key)){const t=document.createElement("template");t.innerHTML=drinkPlaceholder(key);img.replaceWith(t.content.firstElementChild);return;}if(img.dataset.fallback&&img.getAttribute("src")!==img.dataset.fallback){img.src=img.dataset.fallback;img.dataset.full=img.dataset.fallback;}},true);
-  $("lightboxClose").onclick=closeLightbox;$("imageLightbox").onclick=e=>{if(e.target===$("imageLightbox"))closeLightbox();};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox();});
+  $("lightboxClose").onclick=closeLightbox;$("imageLightbox").onclick=e=>{if(e.target===$("imageLightbox"))closeLightbox();};document.addEventListener("keydown",e=>{
+    if($("imageLightbox").classList.contains("open")){
+      if(e.key==="Escape")closeLightbox();
+      if(e.key==="Tab"){
+        const controls=Array.from($("imageLightbox").querySelectorAll("button, a[href]"));
+        if(!controls.includes(document.activeElement)||(!e.shiftKey&&document.activeElement===controls.at(-1))||(e.shiftKey&&document.activeElement===controls[0])){
+          e.preventDefault();(e.shiftKey?controls.at(-1):controls[0]).focus();
+        }
+      }
+    }else if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("img.zoomable[role=button]")){
+      e.preventDefault();e.target.click();
+    }
+  });
   function applyFreshData(next){const signature=JSON.stringify(next);if(signature===lastData)return;const scrollY=window.scrollY,anchor=[...document.querySelectorAll("#menuContent .dish,#chefGrid .chef-card")].find(el=>el.getBoundingClientRect().bottom>100),key=anchor?.dataset.key,screenY=anchor?.getBoundingClientRect().top;data=next;window.MENU_DATA=next;lastData=signature;render();if(!document.body.classList.contains("modal-open")){const updated=[...document.querySelectorAll("[data-key]")].find(el=>el.dataset.key===key),desired=updated&&screenY!==undefined?window.scrollY+updated.getBoundingClientRect().top-screenY:scrollY;if(Math.abs(window.scrollY-desired)>1)window.scrollTo({top:desired,behavior:"instant"});}updateBar();}
   async function refreshFromServer(force=false){if(refreshPromise)return refreshPromise;if(!force&&Date.now()-lastRefresh<1000)return;lastRefresh=Date.now();refreshPromise=(async()=>{const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);try{const res=await fetch(WORKER_DATA_URL+"?_="+Date.now(),{cache:"no-store",signal:controller.signal});if(!res.ok)throw new Error("HTTP "+res.status);const body=await res.json();if(!body?.ok||!validData(body.data))throw new Error("Invalid menu data");applyFreshData(body.data);}catch(e){console.warn("Menu: latest data unavailable; keeping displayed content.",e.message);}finally{clearTimeout(timeout);refreshPromise=null;}})();return refreshPromise;}
   window.addEventListener("scroll",scheduleBar,{passive:true});window.addEventListener("resize",scheduleBar);window.addEventListener("focus",()=>refreshFromServer());window.addEventListener("pageshow",scheduleBar);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refreshFromServer();});window.addEventListener("storage",e=>{if(e.key==="colherdpau_menu_data")refreshFromServer();});document.addEventListener("load",scheduleBar,true);

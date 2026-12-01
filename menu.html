@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/menu-floating.css?v=72">
   <link rel="stylesheet" href="css/drink-family-icons.css?v=72">
   <link rel="stylesheet" href="css/contacts-footer.css?v=1">
+  <link rel="stylesheet" href="css/photo-details.css?v=1">
   <link rel="stylesheet" href="css/dish-placeholder-icons.css?v=71">
   <style>
     .dish-id{display:inline-block;margin:0 0 4px;font-size:11px;line-height:1;font-weight:700;letter-spacing:.06em;color:#9a7952;text-transform:uppercase;}
@@ -24,7 +25,20 @@
   <div id="floatingCategoryButtons" class="floating-category-buttons"></div>
   <button id="floatingCategoryNext" class="floating-nav-arrow" type="button" aria-label="Mais categorias"><span aria-hidden="true">&#8250;</span></button>
 </nav>
-<div class="image-lightbox" id="imageLightbox" aria-hidden="true"><button class="lightbox-close" id="lightboxClose" aria-label="Fechar imagem">×</button><img id="lightboxImage" alt=""><div class="lightbox-caption" id="lightboxCaption"></div></div>
+<div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" aria-hidden="true">
+ <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar imagem">×</button>
+ <div class="lightbox-panel" id="lightboxPanel">
+  <img id="lightboxImage" alt="">
+  <div class="lightbox-info">
+   <h2 class="lightbox-caption" id="lightboxCaption"></h2>
+   <div id="lightboxDetails" hidden>
+    <p class="lightbox-price" id="lightboxPrice"></p>
+    <p class="lightbox-description" id="lightboxDescription"></p>
+    <div class="lightbox-allergens"><h3 id="lightboxAllergenTitle"></h3><p id="lightboxAllergenText"></p></div>
+   </div>
+  </div>
+ </div>
+</div>
 <footer id="contactos" class="contacts-footer" tabindex="-1" aria-labelledby="contact-title">
  <div class="shell contacts-grid">
   <section class="contacts-details">
@@ -57,7 +71,7 @@
 <script src="js/about.js?v=2" defer></script>
 <script src="js/data.js?v=71" defer></script>
 <script src="js/chef-translations.js?v=71" defer></script>
-<script src="js/menu-v53.js?v=80" defer></script>
+<script src="js/menu-v53.js?v=81" defer></script>
 <script src="js/dish-placeholder-icons.js?v=75" defer></script>
 <script src="js/dish-ids.js?v=71" defer></script>
 <script>

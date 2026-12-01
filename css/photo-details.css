@@ -1,0 +1,14 @@
+.image-lightbox .lightbox-panel{display:flex;flex-direction:column;align-items:center;min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain}
+.image-lightbox .lightbox-close{z-index:1}
+.image-lightbox.has-details{padding:60px 16px 16px}
+.image-lightbox.has-details .lightbox-panel{width:min(100%,660px);background:#292016;border:1px solid #6f563b;border-radius:16px;box-shadow:0 12px 50px #0008}
+.image-lightbox.has-details #lightboxImage{flex:none;width:100%;height:auto;max-height:52vh;max-height:52dvh;object-fit:contain;background:#15100b;border-radius:0;box-shadow:none}
+.image-lightbox.has-details .lightbox-info{box-sizing:border-box;align-self:stretch;color:#f8eddc;padding:16px 22px 20px}
+.image-lightbox.has-details .lightbox-caption{text-align:left;margin:0 0 6px;font-size:clamp(20px,4vw,27px);line-height:1.15}
+#lightboxDetails p{margin:0;line-height:1.45}
+#lightboxDetails .lightbox-price{color:#f3cf86;font-weight:800;margin-bottom:8px}
+.lightbox-description{color:#fff2df}
+.lightbox-allergens{margin-top:13px;padding-top:12px;border-top:1px solid #846d52}
+.lightbox-allergens h3{margin:0 0 4px;font-size:.95rem;color:#ffdca5}
+#lightboxAllergenText{font-size:.875rem;color:#f4dfc4}
+@media (max-width:480px){.image-lightbox.has-details .lightbox-info{padding:13px 15px 16px}.image-lightbox.has-details #lightboxImage{max-height:44vh;max-height:44dvh}}
