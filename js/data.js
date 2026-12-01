@@ -947,7 +947,7 @@ window.MENU_DATA = {
       "bottle": 19.5,
       "glass": null,
       "region": "Minho",
-      "available": false,
+      "available": true,
       "image": ""
     },
     {
