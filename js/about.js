@@ -145,6 +145,11 @@
   const asked = new URLSearchParams(location.search).get("lang");
   const lang = Object.hasOwn(copy, asked) ? asked : "pt";
   const t = copy[lang];
+  const contactLabel={pt:"Contactos",en:"Contact",fr:"Contact",es:"Contacto",de:"Kontakt",it:"Contatti",ru:"Контакты"}[lang];
+  document.querySelectorAll("[data-contacts-destination]").forEach(a => {
+    a.href = "menu.html?lang=" + lang + "#contactos";
+    a.textContent = contactLabel;
+  });
   document.querySelectorAll("[data-about-link]").forEach(a => {
     a.href = "about.html?lang=" + lang;
     a.textContent = t.about;

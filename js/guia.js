@@ -39,12 +39,12 @@
  ][ix];
  // The shared header uses the same Portuguese captions as the existing menu, except the
  // About link, whose caption already follows the selected language on the menu.
- const [homeLabel,menuLabel,,contactLabel]=['Início','A nossa carta',translations[2],'Contactos'];
+ const [homeLabel,menuLabel,,contactLabel]=['Início','A nossa carta',translations[2],translations[3]];
  for(const [sel,label,href] of [
    ['[data-guide-home]',homeLabel,base+'index.html'],
    ['[data-guide-menu]',menuLabel,base+anchor('menu.html')],
    ['[data-guide-about]',translations[2],base+anchor('about.html')],
-   ['[data-guide-contact]',contactLabel,base+anchor('about.html')+'#contactos']
+   ['[data-guide-contact]',contactLabel,base+anchor('menu.html')+'#contactos']
  ]) for(const el of document.querySelectorAll(sel)){el.textContent=label;el.href=href;}
  const logo=document.querySelector('.nav-logo'); if(logo) logo.href=base+'index.html';
  for(const el of document.querySelectorAll('[data-guide-language]')){
