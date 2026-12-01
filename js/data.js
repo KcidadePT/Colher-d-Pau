@@ -946,7 +946,9 @@ window.MENU_DATA = {
       "category": "wine_green_white",
       "bottle": 19.5,
       "glass": null,
-      "region": "Minho"
+      "region": "Minho",
+      "available": false,
+      "image": ""
     },
     {
       "name": "Soque",
